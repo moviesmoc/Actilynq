@@ -2,9 +2,16 @@
 
 > **"What should the salesperson do next for this travel enquiry, and why?"**
 
-ActiLynq is an industry-specific sales action platform engineered for travel agencies. Built on the **MERN** stack (MongoDB, Express.js, React, Node.js), it combines flexible travel-specific lead management, activity timelines, a standardized 9-stage travel sales workflow, and a transparent rule-based **Next-Action Engine**.
+ActiLynq is an industry-specific sales action platform engineered for travel agencies. Built on the **MERN** stack (MongoDB, Express.js, React, Node.js), it combines flexible travel-specific lead management, activity timelines, a standardized 9-stage travel sales workflow, multi-tenant team collaboration, and a transparent rule-based **Next-Action Engine**.
 
-Designed for an academic MCA final project demonstration and public deployment on Render.
+Developed for **The Maharaja Sayajirao University of Baroda (FS MCA-I, Group 3)** MERN Stack Project & Viva Examination, with live deployment on Render.
+
+### Team & Module Division (Group 3)
+
+| Roll No | Team Member | Assigned Modules |
+|---|---|---|
+| **38** | **Nilesh Dhankani** | MERN Backend Architecture (`server.js`), JWT / Google OAuth / OTP Authentication, Multi-Tenant Isolation, Deterministic Next-Action Engine, Activity & Stage Validation, Automated Tests & Render Deployment |
+| **39** | **Shailja Parmar** | Product Overview & Landing UI, React SPA Routing, Travel Lead Management (CRUD & Intake Forms), Sales Pipeline & Stage Visualization, Dashboard & Recharts Reports, Architecture & ER Documentation |
 
 ---
 
@@ -14,9 +21,9 @@ Designed for an academic MCA final project demonstration and public deployment o
 2. **Flexible Incomplete Intake:** Enquiries can be created with unknown dates or traveller counts (`travellerCount` is nullable and never defaulted to 1). Stage progression gateways validate completeness before moving forward.
 3. **Dual Activity Timestamps:** Separates `lastActivityAt` (updated on any activity, note, or stage update) from `lastCustomerContactAt` (updated *only* on confirmed customer contact).
 4. **Two-Step Verified Customer Outreach:** Click-to-WhatsApp (`wa.me`) and click-to-dial (`tel:`) include an immediate post-action confirmation modal. Opening WhatsApp never automatically claims a message was sent.
-5. **Strict Multi-Tenant Isolation:** Enforced strictly at the server middleware and query layer based on authenticated session context.
-6. **Faculty Demonstration Mode:** Idempotent seeder with 11 evergreen, relative-date scenarios and dedicated demo reset protection.
-7. **Single-Service Deployment:** Express serves the compiled React Vite SPA and `/api` routes from a single port/origin, completely eliminating CORS issues on Render.
+5. **Authentication, Email OTP & Multi-Tenant Isolation:** Supports email/password with 6-digit OTP verification, Forgot/Reset Password, Google Identity Services (OAuth 2.0), and 14-day trial workspaces with role-based team seats (`owner`, `admin`, `agent`). Enforced strictly via JWT (`HttpOnly` cookie + `Bearer` token) and `businessId` scoping.
+6. **Faculty Demonstration Mode:** Idempotent seeder with 11 evergreen, relative-date scenarios and dedicated demo reset protection in Settings.
+7. **Single-Service Deployment:** Express serves the compiled React Vite SPA and `/api` routes from a single port/origin on Render.
 
 ---
 
@@ -71,7 +78,7 @@ npm run dev
 
 ## Running Automated Tests
 
-Run the full automated test suite (38 unit and security tests):
+Run the full automated test suite (**59 tests across 25 suites**):
 ```bash
 npm test
 ```
@@ -81,7 +88,7 @@ The test suite validates:
 - Two-step customer contact derivation.
 - Flexible incomplete lead validation.
 - Stage transition graph & terminal lead lock.
-- Cross-tenant security isolation.
+- Cross-tenant security isolation, JWT integrity, trial expiry enforcement, team seat limits, Google OAuth, and 6-digit OTP registration schemas.
 
 ---
 
@@ -96,12 +103,12 @@ The Express server serves the compiled React app from `client/dist` and handles 
 
 ---
 
-## Faculty Demonstration Quick-Fill Account
+## Faculty Demonstration Account
 
-When `SEED_DEMO_DATA=true`, the server automatically seeds the demonstration workspace:
+When `SEED_DEMO_DATA=true`, the server automatically seeds the demonstration workspace (`Wanderlust Journeys Travel Co. (Demo)`):
 - **Email:** `demo@actilynq.com`
 - **Password:** `DemoPassword123!`
-- The login screen includes a **"Quick-Fill Demo Account"** button for immediate access during viva examinations.
+- Sign in on `/login` with these credentials (or use Google Sign-In / 14-day trial registration) to explore and demonstrate the workspace during viva examinations. You can reset all 11 demo scenarios back to fresh relative dates anytime under **Settings** (`/app/settings`).
 
 ---
 

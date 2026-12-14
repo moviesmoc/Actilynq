@@ -6,7 +6,7 @@ ActiLynq is engineered as a unified, single-service MERN web application:
 - **Client:** React 18 single-page application built with Vite and Tailwind CSS.
 - **Server:** Node.js (ES Modules) Express application serving RESTful API routes under `/api` and hosting the production React build as static assets.
 - **Database:** MongoDB Atlas (M0 free cluster) with Mongoose object data modeling.
-- **Authentication:** Stateless signed JSON Web Tokens (JWT) stored in secure, HttpOnly, SameSite cookies.
+- **Authentication:** Stateless signed JSON Web Tokens (JWT) stored in secure, `HttpOnly`, `SameSite` cookies with `Authorization: Bearer` header fallback via Axios interceptors, supporting email/password (with 6-digit OTP verification), password reset, and Google Identity Services (OAuth 2.0).
 
 ```mermaid
 flowchart TD
@@ -65,16 +65,25 @@ ActiLynq provides strict business-level multi-tenancy:
 ### `Business`
 - `name`: String (Agency name)
 - `businessType`: 'travel_agency'
+- `contactPhone`: String (Agency contact number)
 - `currency`: Default 'INR'
 - `isDemo`: Boolean (Index: true — guards demo reset capability)
 - `ownerUserId`: ObjectId (ref: User)
+- `subscriptionPlan`: Enum ('trial', 'starter', 'pro', 'enterprise')
+- `subscriptionExpiresAt`: Date (Default 14-day trial expiry, Index: true)
+- `maxUsers`: Number (Default 2 team seats)
 
 ### `User`
 - `name`: String
 - `email`: Normalized lowercase unique string
+- `phone`: String (Optional WhatsApp/phone number)
 - `passwordHash`: Bcrypt hash (salt rounds: 10)
 - `businessId`: ObjectId (ref: Business, Index: true)
-- `role`: 'owner'
+- `role`: Enum ('owner', 'agent', 'admin')
+- `isEmailVerified`: Boolean (Index: true)
+- `emailVerificationOtp` / `emailVerificationExpires` / `emailVerificationAttempts`: 6-digit registration OTP lifecycle
+- `resetPasswordToken` / `resetPasswordExpires`: Secure 1-hour password reset token fields
+- `googleId`: String (Sparse index for Google OAuth linkage)
 
 ### `Lead`
 - `businessId`: ObjectId (ref: Business, Index: true)

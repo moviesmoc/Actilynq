@@ -1,6 +1,8 @@
 # ActiLynq — Project Overview
 
-**Course / Project:** Master of Computer Applications (MCA) Final Project  
+**Institution:** The Maharaja Sayajirao University of Baroda (FS MCA-I, Batch 2026-27)  
+**Course:** MERN Stack Project (Group No. 3)  
+**Team Members:** Nilesh Dhankani (Roll No. 38) & Shailja Parmar (Roll No. 39)  
 **Project Title:** ActiLynq — Industry-Specific Sales Action Platform for Travel Agencies  
 **Technology Stack:** MERN (MongoDB, Express.js, React, Node.js)
 
@@ -39,14 +41,14 @@ ActiLynq provides an end-to-end, industry-specific sales action platform designe
 ## 4. Key Modules & Scope
 
 ### Implemented in this MVP
-1. **Authentication & Tenant Isolation:** Secure HttpOnly JWT cookie authentication, bcrypt password hashing, and automatic business-scoped query isolation.
-2. **Travel Lead Management:** Create, view, search, filter, and archive travel enquiries with flexible trip specifications.
+1. **Authentication, Email OTP & Tenant Isolation:** Secure `HttpOnly` JWT cookie authentication (with Bearer header fallback), bcrypt password hashing, 6-digit registration OTP verification, forgot/reset password recovery, Google OAuth 2.0 integration, 14-day evaluation trial tracking, role-based team seats (`owner`, `admin`, `agent`), and automatic business-scoped query isolation.
+2. **Travel Lead Management:** Create, view, search, paginate, filter, and archive travel enquiries with flexible trip specifications.
 3. **Stage Progression Gateways:** Enforces prerequisite requirements before advancing to stages such as Requirements Collected, Package Preparation, or Quotation Sent.
 4. **Deterministic Next-Action Engine:** Deduped, highest-priority recommendations across 5 transparent business rules.
 5. **Action Center:** Priority-sorted action queue with "Why this action?" explanations and snoozing.
 6. **Activity Timeline:** Chronological audit trail distinguishing general activities from verified customer contact.
 7. **Interactive Pipeline Board:** Kanban-style visual pipeline.
-8. **Dashboard & Analytics:** Real-time metrics computed directly from database records.
+8. **Dashboard & Analytics:** Real-time metrics computed directly from database records using Recharts.
 9. **Faculty Demo Mode:** Pre-configured demo dataset with 11 evergreen, relative-date scenarios and dedicated demo reset protection.
 
 ### Explicit Scope Boundaries (Deferred to Future Roadmap)
@@ -55,4 +57,4 @@ ActiLynq provides an end-to-end, industry-specific sales action platform designe
 - AI/LLM predictive scoring or automated chatbots.
 - Live GDS/CRS travel booking inventory (Amadeus / Sabre).
 - Automated quotation PDF generation.
-- Payment gateway integration / SaaS billing tiers.
+- Online payment gateway integration (Razorpay / Stripe) for automated subscription billing.

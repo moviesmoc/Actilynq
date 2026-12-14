@@ -8,8 +8,9 @@ To preserve academic integrity and provide an accurate evaluation for faculty ex
 
 | Feature Area | Implementation Detail |
 |---|---|
-| **Multi-Tenant Architecture** | Isolated business accounts with server-enforced `businessId` query scoping. |
-| **Authentication** | Bcrypt password hashing, signed JWT in secure HttpOnly cookies, rate limiting on auth endpoints. |
+| **Multi-Tenant Architecture** | Isolated business accounts with server-enforced `businessId` query scoping and role-based team seats (`owner`, `admin`, `agent`). |
+| **Authentication & Recovery** | Bcrypt password hashing, signed JWT (`HttpOnly` cookie + Bearer fallback), 6-digit email OTP verification, Google OAuth 2.0, password reset, and auth rate limiting. |
+| **Trial & Workspace Controls** | 14-day trial window calculation (`requireActiveSubscription` middleware) and agency settings/team management. |
 | **Travel Lead Capture** | Flexible schema supporting raw incomplete intake (`travellerCount` nullable, dates optional). |
 | **Sales Workflow** | 9 travel-specific stages with prerequisite gateways and explicit transition graph. |
 | **Activity Audit Trail** | Chronological timeline distinguishing internal notes from confirmed customer contact. |
@@ -43,8 +44,8 @@ To preserve academic integrity and provide an accurate evaluation for faculty ex
 5. **No AI / LLM Claims:**
    - The Next-Action Engine is purely deterministic and rule-based. It does not invoke OpenAI, Gemini, or statistical machine learning models.
 
-6. **No Multi-Agent Team Collaboration / Roles:**
-   - For this MVP, each registered account is owned and operated by an agency owner. Multi-user team invitations and granular role-based access control (RBAC) are deferred.
+6. **No Automated SaaS Payment Gateway:**
+   - The platform tracks 14-day trial windows and seat caps (`maxUsers`), but live Razorpay/Stripe checkout billing is not connected in this academic MVP.
 
 ---
 
@@ -53,12 +54,9 @@ To preserve academic integrity and provide an accurate evaluation for faculty ex
 ### Version 1.1: Operational Enhancements
 - **CSV Enquiry Bulk Import:** Allow uploading CSV files with travel leads from exhibition dropboxes.
 - **Custom Itinerary PDF Export:** Generate standard quotation summaries with agency branding.
-- **Email Dispatch via SMTP:** Send itinerary drafts directly from the app using agency email credentials.
-
-### Version 1.2: Team & Collaboration Features
-- **Sales Consultant Invitations:** Agency owners can invite multiple sales consultants to the same business workspace.
-- **Lead Assignment:** Assign leads to specific sales consultants with individual action center queues.
+- **Per-Lead Agent Assignment:** Extend existing team seats (`owner`, `admin`, `agent`) to assign specific leads and filter Action Center queues per consultant.
 
 ### Version 2.0: Deep Platform Integrations
 - **WhatsApp Cloud API Integration:** Official Meta webhook support for automated read receipts and two-way chat in-app.
 - **Hotel & Flight Rate Aggregators:** Search B2B travel consolidator APIs for package pricing estimates.
+- **Online Payment Gateway:** Automated subscription upgrades via Razorpay/Stripe webhooks.

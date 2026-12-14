@@ -1,48 +1,50 @@
 # ActiLynq — Faculty Presentation Guide & Viva Q&A
 
+**Institution:** The Maharaja Sayajirao University of Baroda (FS MCA-I, Group 3)  
+**Presenters:** Nilesh Dhankani (Roll No. 38) & Shailja Parmar (Roll No. 39)  
 **Demonstration Duration:** 5–7 Minutes  
-**Audience:** External Faculty Reviewers / MCA Project Examiners  
+**Audience:** External Faculty Reviewers / MCA Practical & Viva Examiners  
 **Core Thesis:** Moving from passive CRM storage to an **action-oriented, travel-specific workflow** with a transparent, explainable Next-Action Engine.
 
 ---
 
-## 5-Minute Demonstration Sequence
+## 5-Minute 2-Person Demonstration Sequence
 
-### Step 1: Login & The Central Question (0:00 – 1:00)
-1. Open the application at the deployed URL or `http://localhost:5000`.
-2. Click **"Quick-Fill Demo Account"** (`demo@actilynq.com` / `DemoPassword123!`).
-3. Explain the problem statement:
-   > *"Most travel agencies drown in open enquiries. The central question ActiLynq answers every morning for the salesperson is: **What should I do next for this travel enquiry, and why?**"*
+### Part A — Shailja Parmar (0:00 – 2:30): Overview, Login, Lead CRUD, Pipeline & Reports
 
-### Step 2: The Action Center & Rule Transparency (1:00 – 2:30)
-1. Navigate directly to **Action Center** (`/actions`).
+#### Step 1: Landing, Problem Statement & Login (0:00 – 1:00)
+1. Open the deployed application (`https://actilynq.onrender.com`) or local backup (`http://localhost:5173`).
+2. Explain the problem statement on the **Landing Page**:
+   > *"Most travel agencies drown in open enquiries across calls and WhatsApp. The central question ActiLynq answers every morning for the salesperson is: **What should I do next for this travel enquiry, and why?**"*
+3. Go to **Login** (`/login`) and sign in with the seeded Demo Workspace (`demo@actilynq.com` / `DemoPassword123!`), or register a new 14-day trial agency account.
+
+#### Step 2: Lead Management (CRUD), Pipeline & Reports (1:00 – 2:30)
+1. Navigate to **Leads** (`/app/leads`) and open **Add New Lead** (`/app/leads/new`). Create or inspect a lead to explain how React controlled forms (`useState`) send JSON via Axios to Express and store documents in MongoDB via Mongoose (`Lead` schema).
+2. Navigate to **Pipeline** (`/app/pipeline`) to show the visual travel sales stages (`New Enquiry` -> `Requirements Collected` -> `Package Preparation` -> `Quotation Sent` -> `Booking Confirmed` / `Lost`).
+3. Navigate to **Reports** (`/app/reports`) and **Dashboard** (`/app`) to show conversion rate, pipeline value, and Recharts visualizations computed from live MongoDB documents.
+
+---
+
+### Part B — Nilesh Dhankani (2:30 – 5:30): Next-Action Engine, Gateways, Security & Tests
+
+#### Step 3: The Action Center & Deterministic Rule Transparency (2:30 – 3:30)
+1. Navigate to **Action Center** (`/app/actions`).
 2. Show that each card has an explicit **"Why this action"** explanation box:
    - **Overdue Callback:** Due 5 hours ago for *Dr. Sneha Kulkarni*.
    - **Quotation Follow-up:** Quotation sent 3 days ago for *Amitabh Sen* (Singapore trip) with no customer contact since.
    - **Missing Requirements:** *Rajesh & Priya Sharma* (Switzerland trip) missing travel dates and traveller count.
-3. Demonstrate **Filter Chips** (High Priority, Quotations, Incomplete Specs).
-4. Highlight that there is **at most one highest-priority action per lead** to prevent conflicting tasks.
+3. Demonstrate **Filter Chips** (High Priority, Quotations, Incomplete Specs) and highlight that there is **at most one highest-priority action per lead** to prevent conflicting tasks.
 
-### Step 3: Two-Step Verified Outreach (2:30 – 3:30)
-1. Click **WhatsApp** on the quotation follow-up lead (*Amitabh Sen*).
-2. Show that WhatsApp opens in a new tab with a prefilled, personalized draft:
-   `https://wa.me/919830098765?text=...`
-3. Return to the application and show the in-app prompt:
-   > *"Did you send the message to Amitabh Sen?"*
-4. Explain to faculty:
-   > *"ActiLynq does not pretend to be the WhatsApp Business API. It uses click-to-chat, but verifies whether the message was sent before updating the database. Only verified contact updates `lastCustomerContactAt`."*
-5. Click **"Yes, Message Sent"** $\rightarrow$ Show that the recommendation immediately recalculates and clears from the queue!
+#### Step 4: Two-Step Verified Outreach & Stage Progression Gateway (3:30 – 4:45)
+1. Click **WhatsApp** on the quotation follow-up lead (*Amitabh Sen*) to open `https://wa.me/919830098765?text=...` with a prefilled personalized draft, then return to show the in-app verification prompt: *"Did you send the message to Amitabh Sen?"*
+2. Explain to faculty:
+   > *"ActiLynq does not pretend to be the WhatsApp Business API. It uses click-to-chat, and verifies whether the message was sent before updating the database. Only verified customer contact updates `lastCustomerContactAt`."*
+3. Click **"Yes, Message Sent"** $\rightarrow$ Show that the recommendation immediately recalculates and clears from the queue.
+4. Open *Rajesh & Priya Sharma* (`/app/leads/:id`), attempt to move `New Enquiry` to `Requirements Collected` to trigger the prerequisite validation gateway, then enter dates & 2 travellers to resolve Rule 3 (`MISSING_REQUIREMENTS`).
 
-### Step 4: Lead Record & Stage Progression Gateway (3:30 – 4:30)
-1. Open *Rajesh & Priya Sharma* (`/leads/:id`).
-2. Show the **Stage Stepper**. Attempt to move stage from `New Enquiry` to `Requirements Collected`.
-3. The application displays a prerequisite modal:
-   > *"Destination, travel start date, and traveller count are required before moving to this stage."*
-4. Enter the dates and 2 travellers $\rightarrow$ The lead successfully advances and Rule 3 is resolved!
-
-### Step 5: Real-Time Reports & Settings (4:30 – 5:00)
-1. Navigate to **Reports** (`/reports`). Show the conversion rate, pipeline value, and Recharts stage/source distributions computed from actual MongoDB documents.
-2. Navigate to **Settings** (`/settings`). Show the Next-Action Rules reference and the **"Reset Demo Dataset"** button (which allows resetting all 11 scenarios to fresh relative dates at the push of a button).
+#### Step 5: Settings, Demo Reset & Automated Test Suite (4:45 – 5:30)
+1. Navigate to **Settings** (`/app/settings`) to show agency profile, role-based team seats, and the **"Reset Demo Dataset"** button.
+2. In the terminal, run `npm test` to show all **59 automated tests across 25 suites** passing (Next-Action rules, JWT tenant isolation, trial enforcement, OTP & stage validation).
 
 ---
 
