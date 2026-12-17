@@ -121,3 +121,9 @@ Comprehensive documentation prepared for academic evaluation:
 4. [`FACULTY_PRESENTATION.md`](./docs/FACULTY_PRESENTATION.md) — 5-minute presentation script and likely viva Q&A.
 5. [`DEPLOYMENT.md`](./docs/DEPLOYMENT.md) — Step-by-step Render and MongoDB Atlas deployment guide.
 6. [`LIMITATIONS_AND_ROADMAP.md`](./docs/LIMITATIONS_AND_ROADMAP.md) — Clear boundary between MVP and future roadmap.
+
+## Frontend Technologies
+
+- React.js for building the user interface.
+- React Router for navigation between pages.
+- Vite for frontend development and building.
