@@ -83,7 +83,7 @@ app.use('/api/actions', actionRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/demo', demoRoutes);
 
-// Direct Dashboard API alias matching prompt spec
+// Direct Dashboard summary endpoint
 app.get('/api/dashboard/summary', requireAuth, getDashboardSummary);
 
 // 404 Catch-all for API routes (must be registered before SPA fallback)

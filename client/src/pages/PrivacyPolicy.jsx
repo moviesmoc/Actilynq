@@ -259,7 +259,7 @@ export default function PrivacyPolicy() {
                 <strong>Cloud Hosting &amp; Database Infrastructure:</strong> Enterprise-grade encrypted servers with automated point-in-time snapshots and TLS 1.3 encryption.
               </li>
               <li>
-                <strong>Razorpay:</strong> PCI-DSS compliant payment gateway for processing optional subscription plans and plan renewals. ActiLynq never stores your credit card numbers or banking passwords.
+                <strong>Workspace Trial &amp; Seat Controls:</strong> Trial windows and role-based seat limits are administered internally without collecting or storing payment card numbers or banking passwords.
               </li>
               <li>
                 <strong>Google Identity Services:</strong> Facilitating secure OAuth 2.0 authentication for agency teams without storing raw Google account passwords.

@@ -46,12 +46,12 @@ export default function Landing() {
   const WHATSAPP_LINK_BASE = 'https://wa.me/917359510771';
 
   const PARTNERS = [
-    { label: 'WhatsApp Business', color: 'bg-emerald-50 text-emerald-800 border-emerald-200', icon: WhatsAppIcon },
-    { label: 'Google Workspace', color: 'bg-blue-50 text-blue-800 border-blue-200', icon: Building2 },
-    { label: 'Google Calendar', color: 'bg-amber-50 text-amber-800 border-amber-200', icon: Calendar },
-    { label: 'Razorpay Advances', color: 'bg-indigo-50 text-indigo-800 border-indigo-200', icon: Activity },
-    { label: 'Portal Inward Leads', color: 'bg-teal-50 text-teal-800 border-teal-200', icon: Zap },
-    { label: 'Click-to-Call Cloud', color: 'bg-rose-50 text-rose-800 border-rose-200', icon: Phone }
+    { label: 'Click-to-WhatsApp', color: 'bg-emerald-50 text-emerald-800 border-emerald-200', icon: WhatsAppIcon },
+    { label: 'Google OAuth Sign-In', color: 'bg-blue-50 text-blue-800 border-blue-200', icon: Building2 },
+    { label: 'Callback Scheduling', color: 'bg-amber-50 text-amber-800 border-amber-200', icon: Calendar },
+    { label: 'Activity Timeline', color: 'bg-indigo-50 text-indigo-800 border-indigo-200', icon: Activity },
+    { label: 'Next-Action Engine', color: 'bg-teal-50 text-teal-800 border-teal-200', icon: Zap },
+    { label: 'Click-to-Dial', color: 'bg-rose-50 text-rose-800 border-rose-200', icon: Phone }
   ];
 
   const scrollToSection = (e, targetId) => {
@@ -276,14 +276,14 @@ export default function Landing() {
         )}
       </header>
 
-      {/* HERO SECTION (Matches Reference Video Frame 2-5: Grid Mesh + Floating Micro-Cards) */}
+      {/* HERO SECTION */}
       <section className="relative pt-10 pb-14 sm:pt-16 sm:pb-20 xl:pt-24 xl:pb-32 bg-gradient-to-b from-teal-50/70 via-white to-slate-50 bg-grid-mesh overflow-hidden">
         {/* Soft Ambient Radial Glows */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[350px] bg-teal-400/15 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute top-1/3 left-10 w-72 h-72 bg-emerald-400/10 rounded-full blur-2xl pointer-events-none" />
         <div className="absolute top-1/3 right-10 w-72 h-72 bg-cyan-400/10 rounded-full blur-2xl pointer-events-none" />
 
-        {/* DESKTOP-ONLY FLOATING MICRO-CARDS (Frame 2 of Reference Video - positioned around perimeter on >= 1280px) */}
+        {/* DESKTOP-ONLY FLOATING PREVIEW CARDS */}
         {/* Widget 1: Top Left - Deal Card */}
         <div className="hidden xl:block absolute top-14 left-6 2xl:left-16 max-w-[260px] animate-float-slow bg-white/95 backdrop-blur-md p-3.5 rounded-2xl shadow-xl border border-slate-200/90 text-left z-20 pointer-events-none">
           <div className="flex items-center justify-between gap-3 mb-1">
@@ -520,7 +520,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* PIPELINE MANAGEMENT SHOWCASE (Frame 6-8 from reference video) */}
+      {/* PIPELINE MANAGEMENT SHOWCASE */}
       <section id="pipeline" className="py-20 bg-slate-50 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
@@ -660,7 +660,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* DUAL FEATURE CARDS: NOTIFICATIONS & AVAILABILITY (Frames 8-10 from reference video) */}
+      {/* DUAL FEATURE CARDS: NOTIFICATIONS & AVAILABILITY */}
       <section id="engine" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-stretch">
@@ -678,7 +678,7 @@ export default function Landing() {
                 </p>
               </div>
 
-              {/* Stacked Angled Notification Mockups (Matches Video Frame 9) */}
+              {/* Stacked Notification Preview Cards */}
               <div className="mt-8 space-y-2.5">
                 <div className="p-3 bg-white rounded-xl shadow-xs border border-rose-200 flex items-center gap-3">
                   <span className="w-2.5 h-2.5 rounded-full bg-rose-500 flex-shrink-0 animate-pulse" />
@@ -730,7 +730,7 @@ export default function Landing() {
                 </p>
               </div>
 
-              {/* Time Scheduling Mockup (Matches Video Frame 9) */}
+              {/* Time Scheduling Preview Card */}
               <div className="mt-8 p-4 bg-white rounded-2xl border border-slate-200 shadow-xs space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
@@ -771,7 +771,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* 4-COLUMN SOCIAL PROOF METRICS (Frame 9 from reference video) */}
+      {/* 4-COLUMN KEY METRICS */}
       <section id="features" className="py-14 sm:py-16 bg-white border-y border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
@@ -810,7 +810,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* TRANSPARENT PRICING SECTION (Frames 11-13 from reference video + Direct WhatsApp integration) */}
+      {/* TRANSPARENT PRICING SECTION */}
       <section id="pricing" className="py-20 sm:py-28 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -1072,7 +1072,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* TESTIMONIALS SLIDER SECTION (Frames 14-16 from reference video) */}
+      {/* TESTIMONIALS SLIDER SECTION */}
       <section id="testimonials" className="py-20 bg-white border-t border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12">
@@ -1192,7 +1192,7 @@ export default function Landing() {
               },
               {
                 q: 'How do I renew or upgrade my plan?',
-                a: 'You can connect directly with our founder on WhatsApp (+91 7359510771) or use the contact button inside your workspace. We support UPI, Net Banking, and Credit Cards via Razorpay.'
+                a: 'Start with a 14-day full-access trial, and connect directly with our team on WhatsApp (+91 7359510771) or from your workspace settings to expand agent seats or extend your agency plan.'
               }
             ].map((faq, i) => {
               const isOpen = openFaqIdx === i;
@@ -1294,7 +1294,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* 4-COLUMN FOOTER (Clean Crisp White Style matching Reference Video) */}
+      {/* 4-COLUMN FOOTER */}
       <footer className="bg-white text-slate-600 py-12 sm:py-14 border-t border-slate-200 text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8 pb-12 border-b border-slate-200">
